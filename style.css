@@ -66,10 +66,17 @@ summary:after{font:22px Arial}
 #experience .row{position:relative;padding-left:24px}
 #experience .row:before{content:'';position:absolute;top:46px;left:1px;width:8px;height:8px;border-radius:50%;background:#f65b27}
 #experience h3{font-weight:500;font-size:clamp(24px,2.1vw,30px)}
-#about .row{padding-top:0}
-#about small{font:500 clamp(19px,1.6vw,24px)/1.5 Arial,sans-serif;letter-spacing:-.03em;text-transform:none}
-.option{margin:-4px 0 20px}
-.story{margin-top:28px}
+.bio{display:grid;grid-template-columns:34% 1fr;gap:7%;align-items:start}
+.bio aside{padding:clamp(22px,2.4vw,36px);background:#eeede7;border-radius:16px}
+.bio small{color:#a83408;font-weight:bold}
+.bio ul{list-style:none;padding:0;margin:24px 0 0}
+.bio li{border-top:1px solid #cfcec6;padding-top:16px;margin-top:16px;font-size:18px;line-height:1.4}
+.bio li span{display:block;margin-top:5px;color:#575752;font-size:16px}
+.interests{max-width:650px}
+.interests p{font-size:18px;margin:0 0 18px}
+.interests .lead{font-size:clamp(24px,2.2vw,32px);line-height:1.22;letter-spacing:-.035em;color:#191916}
+.team{padding-top:20px;border-top:1px solid #d6d5ce}
+.team p{margin-bottom:8px}
 .chess{color:#ad3509;font-weight:600}
 #contact{background:#1c1d1a;color:#fff;border:none;border-radius:22px;margin-bottom:48px;padding:clamp(28px,5vw,70px)}
 #contact h2{font-size:clamp(42px,5vw,80px);margin-bottom:16px}
@@ -81,7 +88,7 @@ summary:after{font:22px Arial}
   .hero p{max-width:32em}
   #experience .row:before{top:29px}
   .employer{font-size:19px;gap:6px;flex-wrap:wrap;padding:16px}
-  #about .row small{display:block;margin-bottom:26px}
+  .bio{grid-template-columns:1fr;gap:30px}.interests p:not(.lead){font-size:17px}
   #contact .buttons{gap:9px}
   #contact .buttons a{padding:0 12px;height:42px;font-size:14px}
 }
