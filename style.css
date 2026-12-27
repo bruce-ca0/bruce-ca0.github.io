@@ -23,14 +23,14 @@ p{color:#53534f;line-height:1.55;margin:12px 0}
 .buttons a:hover{background:#fb5824;color:#111;border-color:transparent}
 b,i{font:21px Arial}
 figure{margin:0}
-canvas{width:100%;display:block}
+img{width:100%;height:auto;display:block}
 #knot{cursor:grab;touch-action:pan-y}
 #knot:active{cursor:grabbing}
 button{border:0;background:none;margin:auto;gap:10px;color:#585853;padding:5px}
 section{padding:42px 0 76px}
 h2{font-size:clamp(36px,3.5vw,54px);margin-bottom:32px;font-weight:500}
 .cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px}
-article canvas{border-radius:14px;margin-bottom:23px}
+article img{border-radius:14px;margin-bottom:23px}
 article small,.row small{color:#66655e}
 h3{font-size:clamp(22px,1.85vw,30px);letter-spacing:-.04em;margin:10px 0}
 summary{list-style:none;font-size:15px;padding:9px 0}
@@ -56,7 +56,7 @@ section{padding:34px 0 50px}header{padding:19px 0}
 .social a:hover:after,nav a:hover:after,.chess:hover:after{transform:scaleX(1)}
 .location{color:#585852}
 .hero p{max-width:25em}
-article canvas{aspect-ratio:2.18;object-fit:cover}
+article img{aspect-ratio:2.18;object-fit:cover}
 article p,.row p{font-size:17px;max-width:60ch}
 article h3{font-size:clamp(24px,2.3vw,34px)}
 summary{font-weight:600;display:inline-flex;align-items:center;gap:10px}
@@ -87,13 +87,13 @@ summary:after{font:22px Arial}
 }
 @media(max-width:420px){.location{font-size:10px;letter-spacing:.05em}}
 @media(prefers-reduced-motion:no-preference){
-  @keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
-  @keyframes turn{from{opacity:0;transform:rotate(-8deg) scale(.94)}to{opacity:1;transform:none}}
-  .hero>div,.arrive{animation:rise .42s ease-out backwards}
-  figure{animation:turn .65s ease-out backwards}
-  .social a:after,nav a:after,.chess:after,.buttons a,button i,article canvas{transition:transform .22s ease-out}
+  @keyframes rise{from{transform:translateY(14px)}to{opacity:1;transform:none}}
+  @keyframes turn{from{transform:rotate(-8deg) scale(.94)}to{opacity:1;transform:none}}
+  .arrive{animation:rise .42s ease-out}
+  figure{animation:turn .65s ease-out}
+  .social a:after,nav a:after,.chess:after,.buttons a,button i,article img{transition:transform .22s ease-out}
   button:hover i{transform:rotate(70deg)}
   .buttons a:hover{transform:translateY(-2px)}
-  @media(hover:hover){article:hover canvas{transform:translateY(-4px)}}
+  @media(hover:hover){article:hover img{transform:translateY(-4px)}}
 }
 figure{overflow:clip}figcaption{position:relative}
