@@ -49,15 +49,22 @@ shape.onclick=()=>{
   knot.setAttribute('aria-label','Orange wireframe '+name);
   draw();
 };
-let prev;
+// Rotate the existing bitmap on drag instead of rebuilding thousands of faces.
+let prev, rotation=0, pending=false;
 knot.onpointerdown=e=>{knot.setPointerCapture(e.pointerId);prev=e.clientX};
 knot.onpointermove=e=>{
   if(!knot.hasPointerCapture(e.pointerId))return;
-  angle+=(e.clientX-prev)*.008;prev=e.clientX;draw();
+  rotation+=(e.clientX-prev)*.45;prev=e.clientX;
+  if(pending)return;
+  pending=true;
+  requestAnimationFrame(()=>{
+    knot.style.transform='rotate('+rotation+'deg)';
+    pending=false;
+  });
 };
 let seed=712;
 function random(){seed=seed*16807%2147483647;return seed/2147483647}
-const [chart,ecg,gan]=Array.from(document.querySelectorAll('article canvas'),el=>el.getContext('2d'));
+const [chart,gan]=Array.from(document.querySelectorAll('article canvas'),el=>el.getContext('2d'));
 function line(c,color,w,...xy){
   c.beginPath();
   for(let i=0;i<xy.length;i+=2)c.lineTo(xy[i],xy[i+1]);
@@ -77,13 +84,21 @@ for(let x=0;x<820;x+=16){
   line(chart,color,2,x,Math.min(y,next)-random()*40,x,Math.max(y,next)+random()*40);
   chart.fillStyle=color;chart.fillRect(x-5,y,10,next-y||2);y=next;
 }
-grid(ecg,'#dce9ff','#a7c3f4',24);
-ecg.fillStyle='#cfdefb';ecg.fillRect(400,0,400,480);
-for(let x=-230;x<800;x+=310)line(ecg,'#184cca',6,x,255,x+44,255,x+58,230,x+73,254,x+98,254,x+111,291,x+130,70,x+148,370,x+166,254,x+197,254,x+229,197,x+250,193,x+285,255,x+310,255);
-line(ecg,'#728cc0',2,400,0,400,480);
 gan.fillStyle='#251939';gan.fillRect(0,0,800,480);
-for(let i=0;i<14000;i++){
+for(let i=0;i<7800;i++){
   const r=random()**.7*470,a=i%3*tau/3+r/98+random()**3*.95;
   gan.fillStyle=['#caa1ff','#ffb099','#8770f5'][i%3];
-  gan.fillRect(400+r*cos(a)+random()*25,240+.8*r*sin(a)+random()*16,3,3);
+  gan.fillRect(400+r*cos(a)+random()*25,240+.8*r*sin(a)+random()*16,4,4);
+}
+
+// Only animate each element as it first enters the viewport.
+if(typeof IntersectionObserver!=='undefined' && matchMedia('(prefers-reduced-motion: no-preference)').matches){
+  const reveal=new IntersectionObserver(entries=>{
+    for(const {target,isIntersecting} of entries){
+      if(!isIntersecting)continue;
+      target.classList.add('arrive');
+      reveal.unobserve(target);
+    }
+  });
+  document.querySelectorAll('article,.row,#contact').forEach(el=>reveal.observe(el));
 }
