@@ -6,7 +6,7 @@
 <title>Bruce Cao — Engineering, Mathematics &amp; Economics</title>
 <meta name="description" content="Bruce Cao’s portfolio of software, electronics and quantitative research. Explore his projects, four RBC internships and dual degrees at Queen’s University.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='15' fill='%23ff5824'/%3E%3C/svg%3E">
-<link rel="stylesheet" href="style.css?v=11">
+<link rel="stylesheet" href="style.css?v=12">
 
 </head>
 <body id="top">
@@ -27,7 +27,7 @@
 <div class="honours" aria-label="Highlights">
 <a href="#about"><strong>1st place</strong>2025 Queen’s Wealth Management Trading Competition</a>
 <a href="#experience"><strong>4 summers at RBC</strong>Software and systems engineering · 2023–2026</a>
-<a href="https://www.chess.com/member/freezypopsicle"><strong>Queen’s Chess Team ↗</strong>Chess.com · freezypopsicle</a>
+<a href="#chess"><strong>Queen’s Chess Team ↓</strong>Chess.com ratings</a>
 </div>
 <section id="projects"><h2>Selected projects</h2>
 <div class="cards">
@@ -119,12 +119,35 @@
 <div><small>Bachelor of Applied Science</small>
 <h3>Mathematics and Engineering</h3>
 <p>Option in Computing and Communications</p>
-<p>My coursework includes algorithms, digital systems, image processing and stochastic processes. In the electronics lab, I built and tested a two-way digital counter and a low-pass filter.</p></div>
+<p>I study how computers process and transmit information, from digital circuits to algorithms for compressing data. In the electronics lab, I built and tested a two-way counter and a Butterworth low-pass filter.</p></div>
 <div><small>Bachelor of Arts</small>
 <h3>Economics</h3>
-<p>Selected coursework in microeconomics and game theory</p>
-<p>I use mathematical models to study how people and firms make decisions, from how consumers respond to price changes to how firms compete on price and output.</p></div>
+<p>Econometrics, economic theory and policy</p>
+<p>I use optimization and game theory to study how consumers allocate a budget and how firms compete on price or output. In econometrics, I learned to estimate relationships in economic data and quantify the uncertainty in those estimates.</p></div>
 </div>
+<details class="courses">
+<summary>Explore selected coursework</summary>
+<dl>
+<div><dt>Probability and statistical learning</dt>
+<dd>Modelling random events with Markov chains, fitting regression and classification models, and balancing bias against variance.</dd>
+<dd><a href="https://www.queensu.ca/academic-calendar/archive/2024-2025/engineering-applied-sciences/courses-instruction/mthe/mthe.pdf#page=16">MTHE 455</a> · <a href="https://www.queensu.ca/academic-calendar/archive/2024-2025/engineering-applied-sciences/academic-plans/mathematics-engineering/mathematics-engineering.pdf#page=17">MTHE 457</a></dd></div>
+<div><dt>Econometrics and mathematical economics</dt>
+<dd>Estimating the effects of several variables at once, testing hypotheses and solving optimization problems with budget constraints.</dd>
+<dd><a href="https://www.econ.queensu.ca/about/courses/course-list/econ-251-econometrics-i">ECON 251</a> · <a href="https://www.econ.queensu.ca/about/courses/course-list/econ-255-introduction-mathematical-economics">ECON 255</a></dd></div>
+<div><dt>Algorithms and databases</dt>
+<dd>Comparing algorithm efficiency and designing relational databases. For a conference management project, I used SQL and PHP to manage sponsor records and tier limits.</dd>
+<dd><a href="https://www.queensu.ca/academic-calendar/archive/2024-2025/engineering-applied-sciences/courses-instruction/cmpe/cmpe.pdf#page=7">CMPE 365</a> · <a href="https://www.queensu.ca/academic-calendar/archive/2024-2025/engineering-applied-sciences/courses-instruction/cmpe/cmpe.pdf#page=6">CMPE 332</a></dd></div>
+<div><dt>Corporate finance and macroeconomic policy</dt>
+<dd>Valuing bonds, comparing investments by risk and return, and studying how governments respond to unemployment and budget deficits.</dd>
+<dd><a href="https://smith.queensu.ca/academic_programs/certificate-in-business/queens-students.php">COMM 221</a> · <a href="https://www.econ.queensu.ca/about/courses/course-list/econ-223-macroeconomic-policy">ECON 223</a></dd></div>
+<div><dt>Information theory and electronics</dt>
+<dd>Studying the trade-off between file size and reconstruction quality in lossy compression. In my Fall 2026 lab, I measured how a filter attenuated signals above its cutoff frequency.</dd>
+<dd><a href="https://www.queensu.ca/academic-calendar/archive/2024-2025/engineering-applied-sciences/academic-plans/mathematics-engineering/mathematics-engineering.pdf#page=18">MTHE 474</a> · <a href="https://www.queensu.ca/academic-calendar/archive/2022-2023/engineering-applied-sciences/courses-instruction/enph/enph.pdf#page=3">ENPH 334</a></dd></div>
+<div><dt>Applied economic analysis</dt>
+<dd>In Fall 2026, I compared how prices and profits change when competing firms choose quantities, set prices or move in sequence.</dd>
+<dd><a href="https://www.econ.queensu.ca/about/courses/course-list/econ-311-applied-economic-analysis">ECON 311</a></dd></div>
+</dl>
+</details>
 </section>
 <section id="about" aria-labelledby="about-title">
 <div class="bio">
@@ -132,8 +155,10 @@
   <div class="interests">
     <p>I got interested in markets through DECA’s Stock Market Game. I’ve traded equities and options since 2022, and in 2025 I won the Queen’s Wealth Management Trading Competition.</p>
     <p>Some of my favourite software projects start with something I wish I had while trading. I built PharmaCatalyst because I wanted to see upcoming drug approval dates and options prices in one place.</p>
-    <div class="team"><p>I play chess for the Queen’s University Chess Team.</p>
-    <a class="chess" href="https://www.chess.com/member/freezypopsicle">♞ &nbsp; Chess.com · freezypopsicle ↗</a></div>
+    <div class="team" id="chess"><p>I play chess for the Queen’s University Chess Team.</p>
+    <div class="ratings"><div class="rating-head"><a class="chess" href="https://www.chess.com/member/freezypopsicle">♞ &nbsp; Chess.com · freezypopsicle ↗</a><button type="button" id="refresh" hidden>Refresh</button></div>
+    <dl id="scores" hidden></dl>
+    <div id="rating-status" role="status">View my ratings on Chess.com.</div></div></div>
   </div>
 </div>
 </section>
@@ -145,4 +170,5 @@
 <script async src="catalyst-demo.js?v=10"></script>
 <script async src="playlist-demo.js?v=8"></script>
 <script defer src="portfolio.js"></script>
+<script defer src="chess.js?v=1"></script>
 </body></html>

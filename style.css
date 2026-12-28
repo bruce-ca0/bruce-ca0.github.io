@@ -212,3 +212,19 @@ header{position:sticky;top:0;z-index:10;background:#faf9f5;padding:18px 0;box-sh
  html{scroll-padding-top:92px}
 }
 @media(max-width:350px){nav{flex-wrap:wrap}}
+
+.courses{margin-top:10px}
+.courses summary{min-height:44px}
+.courses dl{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,400px),1fr));gap:22px 36px}
+.courses dl>div{border-top:1px solid #d6d5ce;padding-top:18px}
+.courses dt{font-size:18px;font-weight:bold;letter-spacing:-.02em}
+.courses dd{margin:8px 0 0;line-height:1.5;color:#50504b}
+.courses a{font:bold 14px monospace;color:#a83408;text-decoration:underline;text-underline-offset:3px}
+.ratings{background:#eeede7;border-radius:16px;padding:10px clamp(14px,3vw,24px) 18px;margin-top:16px}
+.rating-head{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;font-size:15px}
+#refresh{margin:0;padding:0;min-height:42px;font-weight:bold}
+#refresh[hidden]{display:none}
+#scores:not([hidden]){display:grid;grid-template-columns:repeat(3,1fr);margin:8px 0 14px}
+#scores div+div{border-left:1px solid #cfcec6;padding-left:clamp(10px,3vw,26px)}
+#scores dt,#rating-status{font-size:13px;line-height:1.5;color:#565650}
+#scores dd{font-weight:bold;font-size:clamp(24px,3vw,34px);margin:4px 0;letter-spacing:-.04em}
