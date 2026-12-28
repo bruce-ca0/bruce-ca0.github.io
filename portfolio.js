@@ -17,8 +17,25 @@ copyButton.onclick=async()=>{
   restore=setTimeout(()=>copyButton.textContent='Copy email',2500);
 };
 
+// Load each interactive module only when a visitor asks for it.
+for (const panel of document.querySelectorAll('.demo[data-module]')) {
+  function loadDemo() {
+    if (!panel.open) return;
+    panel.removeEventListener('toggle', loadDemo);
+    const script = document.createElement('script');
+    script.src = panel.dataset.module;
+    script.onerror = () => {
+      const lab = panel.querySelector('.lab');
+      lab.textContent = 'Demo unavailable. Please reload or use the project links above.';
+    };
+    document.head.append(script);
+  }
+  panel.addEventListener('toggle', loadDemo);
+  loadDemo();
+}
+
 const book=document.querySelector('#orderbook');
-book.addEventListener('toggle',async function init(){
+async function init(){
   if(!book.open)return;
   book.removeEventListener('toggle',init);
   const el=id=>book.querySelector('#'+id);
@@ -65,4 +82,6 @@ book.addEventListener('toggle',async function init(){
     el('start').onclick=()=>{step.value=1;paint()};
     paint();
   }catch{el('action').textContent='Replay unavailable. Open Replay data above.'}
-});
+}
+book.addEventListener('toggle', init);
+init();

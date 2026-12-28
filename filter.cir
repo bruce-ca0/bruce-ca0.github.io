@@ -1,0 +1,10 @@
+* 5.5 kHz Sallen-Key low-pass filter | nominal, ideal unity-gain buffer
+Vin in 0 AC 1
+R1 in n 2046
+R2 n sense 2046
+C1 n out 20n
+C2 sense 0 10n
+Ebuffer out 0 sense 0 1
+.ac dec 100 100 100k
+* Plot dB(V(out)) for gain vs frequency.
+.end

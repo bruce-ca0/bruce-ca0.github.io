@@ -102,5 +102,5 @@ try{
   };
   $('.export').onclick=()=>download('playlist',[['Seed','Track','Artist','Similarity %',...names,...names.map(n=>n+' weight')],...picks.map(({track,score})=>[title(tracks[seed.value]),track[1],track[2],score.toFixed(2),...track.slice(3),...weights.map(w=>w.value)])]);
   select(0);
-}catch{status.textContent='Catalog unavailable. See the project on GitHub below.'}
+}catch{status.textContent='Catalog unavailable. See the project on GitHub above.'}
 })();

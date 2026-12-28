@@ -86,5 +86,5 @@ try{
   $('.reset').onclick=()=>{root.querySelectorAll('select').forEach(s=>s.selectedIndex=0);filter()};
   $('.export').onclick=()=>download('catalyst-results',[['Ticker','Date','Source','Predicted %','Observed %','Absolute error pp'],...rows.map(r=>[r[0],r[1],source[r[2]],r[4],r[3],err(r)])]);
   filter();
-}catch{status.textContent='Results unavailable. Open Source data below for the original CSV.'}
+}catch{status.textContent='Results unavailable. Open Source data above for the original CSV.'}
 })();
