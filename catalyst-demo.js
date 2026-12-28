@@ -46,6 +46,22 @@ try{
     page=0;
     rows=data.filter(([t,d,b])=>(!ticker.value||ticker.value===t)&&d.startsWith(year.value)&&(!basis.value||+basis.value===b));
     rows.sort([(a,b)=>err(b)-err(a),(a,b)=>err(a)-err(b),(a,b)=>b[1].localeCompare(a[1]),(a,b)=>Math.abs(b[3])-Math.abs(a[3])][order.value]);
+    const chart=$('#distribution');
+    chart.replaceChildren();
+    if(rows.length){
+      const title=document.createElement('strong');
+      title.textContent='Absolute error · events by range (pp)';
+      chart.append(title);
+      const bins=[0,1,2,5,10,20,Infinity];
+      bins.slice(0,-1).forEach((lo,i)=>{
+        const hi=bins[i+1];
+        const count=rows.filter(r=>err(r)>=lo&&err(r)<hi).length;
+        const line=document.createElement('div'),bar=document.createElement('i');
+        bar.style.width=(count/rows.length*100)+'%';
+        line.append(hi===Infinity?'20+':lo+' to <'+hi,bar,count+' ('+(100*count/rows.length).toFixed(1)+'%)');
+        chart.append(line);
+      });
+    }
     $('#errors').replaceChildren();
     if(rows.length){
       const mean=fn=>rows.reduce((sum,r)=>sum+fn(r),0)/rows.length;

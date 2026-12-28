@@ -1,5 +1,5 @@
 *{box-sizing:border-box}
-html{scroll-behavior:smooth;scroll-padding-top:18px}
+html{scroll-behavior:smooth;scroll-padding-top:82px}
 body{margin:auto;width:min(86%,1200px);background:#faf9f5;color:#191916;font:16px Arial,Helvetica,sans-serif}
 header,nav,footer,.buttons,.buttons a,.location,.row,button{display:flex;align-items:center}
 header,footer{justify-content:space-between;padding:25px 0}
@@ -164,3 +164,39 @@ figure{overflow:clip}figcaption{position:relative}
 #ranked table{font-size:13px}
 @media(max-width:1000px){.filters{grid-template-columns:1fr 1fr}.filters label:last-child{grid-column:1/-1}.lab table{font-size:13px}}
 @media(max-width:420px){.lab{padding:14px}.lab th,.lab sub{font-size:10px}.lab table{font-size:12px}.lab small{font-size:10px}.lab select,.lab input[type=search]{font-size:16px}}
+
+header{position:sticky;top:0;z-index:10;background:#faf9f5;padding:18px 0;box-shadow:0 -1px #faf9f5}
+.logo{font-size:25px;letter-spacing:-.06em;white-space:nowrap}
+.hero{padding:clamp(38px,4vw,64px) 0}
+.hero p{max-width:27em;font-size:clamp(17px,1.38vw,20px)}
+.honours{display:grid;grid-template-columns:1.2fr 1fr .8fr;background:#eeede7;border-radius:15px;margin-bottom:42px;padding:24px 0}
+.honours a{padding:0 clamp(18px,2.1vw,32px);font-size:15px;line-height:1.45}
+.honours a+a{border-left:1px solid #cccbc3}
+.honours strong{display:block;font-size:21px;font-weight:600;letter-spacing:-.04em;margin-bottom:4px}
+.email{display:flex;align-items:center;flex-wrap:wrap;gap:15px;margin-top:26px}
+.email a{font-size:clamp(18px,2vw,26px);color:#ff986d}
+.email button{margin:0;color:white;border:1px solid #888;border-radius:24px;padding:10px 16px}
+.email button:hover{background:white;color:#181815}
+.book{background:#192844;--accent:#a9d7ff;line-height:1.55}
+#action{font-size:21px;letter-spacing:-.02em}
+#step{width:100%;cursor:pointer}
+#distribution>div{display:grid;grid-template-columns:68px 1fr 85px;align-items:center;margin-top:8px;font:12px monospace}
+#distribution i{height:8px;background:#b9eb91;border-radius:3px}
+.findings{margin:22px 0 8px;padding-left:20px;border-left:3px solid #fa5420}
+.findings p,.demo>details p{max-width:78ch}
+.findings h3{font-size:23px}
+.demo>details{margin-top:5px}
+@media(max-width:760px){
+  .honours{grid-template-columns:1fr;padding:0 20px}
+  .honours a{padding:13px 0}
+  .honours a+a{border:0;border-top:1px solid #cccbc3}
+  .honours strong{font-size:18px}
+}
+@media(max-width:520px){
+  header{display:grid;gap:10px;padding:10px 0}
+  nav{justify-content:space-between;font-size:13px}
+  .logo{font-size:21px}
+  html{scroll-padding-top:90px}
+  .hero .buttons{gap:8px}
+  .hero .buttons a{font-size:13px;gap:7px;padding:0 12px}
+}

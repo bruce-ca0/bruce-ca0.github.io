@@ -6,29 +6,35 @@
 <title>Bruce Cao — Software, Mathematics & Markets</title>
 <meta name="description" content="Bruce Cao studies Mathematics and Engineering and Economics at Queen’s University. Explore his four RBC internships, financial research tools and machine learning projects.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='15' fill='%23ff5824'/%3E%3C/svg%3E">
-<link rel="stylesheet" href="style.css?v=9">
+<link rel="stylesheet" href="style.css?v=10">
 
 </head>
 <body id="top">
-<header><a class="logo" href="#top" aria-label="Bruce Cao home">BC<span>.</span></a>
+<header><a class="logo" href="#top" aria-label="Bruce Cao home">Bruce Cao<span>.</span></a>
 <nav><a href="#projects">Projects</a><a href="#experience">Experience</a><a href="#about">About</a><a href="#contact">Contact ↗</a></nav></header>
 <main>
 <div class="hero">
 <div><small class="location"><svg width="16" height="18" viewBox="0 0 16 18" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M8 17S2 10 2 7a6 6 0 1 1 12 0q0 3-6 10Z"/><circle cx="8" cy="7" r="2"/></svg>Kingston, ON &nbsp; / &nbsp; Class of 2027</small>
 <h1>Bruce Cao<span>.</span></h1>
-<p>I study Math and Engineering alongside Economics at Queen’s University. I’m interested in software engineering, quantitative research and trading. I’d like to build tools that help traders test ideas and understand risk.</p>
-<div class="buttons"><a class="primary" href="#experience">Experience <b>↓</b></a><a href="Bruce-Cao-Resume.pdf?v=4" download>Résumé <svg width="17" height="17" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M10 1v12m-5-5 5 5 5-5M2 13v5h16v-5"/></svg></a></div>
+<p>I build software for financial markets. I’ll graduate from Queen’s University in April 2027 with a BASc in Mathematics and Engineering and a BA in Economics.</p>
+<p>Across four internships at RBC, I worked on insurance software, infrastructure automation and AI tools for investigating server issues.</p>
+<div class="buttons"><a class="primary" href="#projects">Explore projects <b>↓</b></a><a href="Bruce-Cao-Resume.pdf?v=4" download>Résumé <svg width="17" height="17" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M10 1v12m-5-5 5 5 5-5M2 13v5h16v-5"/></svg></a></div>
 <div class="social"><a href="https://www.linkedin.com/in/bruce-cao/">LinkedIn ↗</a><a href="https://github.com/bruce-ca0">GitHub ↗</a></div>
 </div>
 <figure><img src="knot-0.webp" decoding="async" draggable="false" id="knot" width="1100" height="900" alt="Orange wireframe trefoil knot">
 <figcaption><button id="shape" disabled aria-label="Show next mathematical knot" title="Change mathematical figure"><i>↻</i> <small>Fig. 01 &nbsp; Trefoil knot</small></button></figcaption></figure>
+</div>
+<div class="honours" aria-label="Highlights">
+<a href="#about"><strong>1st place</strong>2025 Queen’s Wealth Management Trading Competition</a>
+<a href="#experience"><strong>4 summers at RBC</strong>Software and systems engineering · 2023–2026</a>
+<a href="https://www.chess.com/member/freezypopsicle"><strong>Queen’s Chess Team ↗</strong>Chess.com · freezypopsicle</a>
 </div>
 <section id="projects"><h2>Selected projects</h2>
 <div class="cards">
 <article>
 <div class="project-title"><small>Machine learning / Financial markets</small>
 <h3>PharmaCatalyst</h3></div>
-<div class="project-copy"><p>I built a biotech event tracker and trained an XGBoost model to estimate stock returns. Compare it with a simple zero-return baseline.</p><div class="links"><a href="https://github.com/bruce-ca0/PharmaCatalyst">View on GitHub ↗</a><a href="https://github.com/bruce-ca0/PharmaCatalyst/blob/a983b1d40a00af460e8271bdffd77582543e1c74/outputs/catalyst-xgboost/all_events_raw_test_predictions.csv">Source data ↗</a><a href="https://github.com/bruce-ca0/bruce-ca0.github.io/blob/main/catalyst-demo.js">Demo code ↗</a></div></div>
+<div class="project-copy"><p>I tested XGBoost on 652 biotech events. A zero-return forecast narrowly beat the model. Explore which events drove the largest errors.</p><div class="links"><a href="https://github.com/bruce-ca0/PharmaCatalyst">View on GitHub ↗</a><a href="https://github.com/bruce-ca0/PharmaCatalyst/blob/a983b1d40a00af460e8271bdffd77582543e1c74/outputs/catalyst-xgboost/all_events_raw_test_predictions.csv">Source data ↗</a><a href="https://github.com/bruce-ca0/bruce-ca0.github.io/blob/main/catalyst-demo.js">Demo code ↗</a></div></div>
 <details class="demo">
 <summary><span class="show">Open demo</span><span class="hide">Close demo</span><span class="sr"> for PharmaCatalyst</span></summary>
 <div class="lab market" id="market">
@@ -41,6 +47,7 @@
 </div>
 <div class="metric" aria-live="polite">Loading historical events…</div>
 <div id="errors"></div>
+<div id="distribution"></div>
 </div>
 <div class="lab-column">
 <div class="labhead"><strong>Event returns</strong><select id="order" aria-label="Sort events"><option value="0">Largest error</option><option value="1">Closest estimate</option><option value="2">Newest first</option><option value="3">Largest move</option></select></div>
@@ -49,13 +56,16 @@
 <button class="export" disabled>Download filtered CSV ↓</button>
 </div>
 </div>
+<div class="findings"><small>Research findings · Full test set</small><h3>Ten events accounted for 30.6% of total absolute error.</h3>
+<p>Every prediction fell between +0.13% and +1.27%. That narrow range missed both declines and large rallies. Mean absolute error was 16.00 percentage points for issuer disclosures, compared with 2.04 for registry results and 1.70 for FDA submission status dates. The zero-return baseline did slightly better in all three groups.</p>
+<p>The training script uses chronological splits and only features marked <code>pre_</code> to reduce the risk of using future information. A next step is to check when each input actually became public, then test separate models for the size and direction of a move on a later period.</p></div>
 <details><summary>How to read the results</summary><p>These are saved predictions for 652 held-out events from 2023–2025. The model used 1,434 training rows and 382 validation rows. Actual returns use the project’s first post-event close target. The date source identifies how each event was dated.</p><p>Mean absolute error averages the gap between predicted and observed returns in percentage points (pp). Lower is better. The baseline always predicts 0%. Small groups can be misleading, and historical errors don’t establish trading profitability.</p></details>
 </details>
 </article>
 <article>
 <div class="project-title"><small>Machine learning / Queen’s capstone</small>
 <h3>Playlist Creator</h3></div>
-<div class="project-copy"><p>My team built a playlist recommender. I worked on the interface and Spotify integration. Pick a song and adjust which features matter most.</p><div class="links"><a href="https://github.com/JoshWagman/Capstone_Playlist_Creator">View on GitHub ↗</a><a href="https://github.com/JoshWagman/Capstone_Playlist_Creator/blob/382638ac1254d23eadd6d410bce93218274a3453/data/processed/top500k_catalog.csv">Source data ↗</a><a href="https://github.com/bruce-ca0/bruce-ca0.github.io/blob/main/playlist-demo.js">Demo code ↗</a></div></div>
+<div class="project-copy"><p>I connected Spotify to our team’s Streamlit interface and added a way to inspect the audio features passed to the recommender.</p><div class="links"><a href="https://github.com/JoshWagman/Capstone_Playlist_Creator">View on GitHub ↗</a><a href="https://github.com/JoshWagman/Capstone_Playlist_Creator/blob/382638ac1254d23eadd6d410bce93218274a3453/data/processed/top500k_catalog.csv">Source data ↗</a><a href="https://github.com/bruce-ca0/bruce-ca0.github.io/blob/main/playlist-demo.js">Demo code ↗</a></div></div>
 <details class="demo">
 <summary><span class="show">Open demo</span><span class="hide">Close demo</span><span class="sr"> for Playlist Creator</span></summary>
 <div class="lab model" id="music">
@@ -73,14 +83,34 @@
 <button class="export" disabled>Download playlist CSV ↓</button>
 </div>
 </div>
+<details><summary>My contribution to the capstone</summary><p>When a playlist import failed, it was hard to tell whether the issue was track lookup or the model input. I added feedback for unresolved tracks and a sidebar showing the last saved feature vector and timestamp. That made it possible to check what the interface passed to the model.</p><a class="chess" href="https://github.com/JoshWagman/Capstone_Playlist_Creator/commit/18737e2c7184219db289f41b4adbae8b7cb94c96">See my implementation on GitHub ↗</a></details>
 <details><summary>How recommendations work</summary><p>The capstone uses an adversarial autoencoder. This browser demo uses a transparent nearest-neighbour algorithm on 770 tracks sampled from the team’s catalog. It compares the seed with every other track across five audio features.</p><p>Valence measures musical positivity. Each feature is scaled to its catalog range. The score is 100 × (1 − weighted root mean square distance). It measures similarity, not a probability. Open a result to inspect the original values or use it as your next seed.</p></details>
 </details>
-</article></div></section>
-<section id="experience"><h2>Experience</h2><div class="employer">Royal Bank of Canada <small>2023 – 2026</small></div>
-<div class="row"><small>May – Aug 2026</small><div><h3>Technical Systems Analyst Intern</h3><p>Built SQL checks in Stonebranch to flag unusual records and alert the team through PagerDuty. Deployed AI agents on OpenShift to investigate server issues.</p></div></div>
-<div class="row"><small>Jun – Aug 2025</small><div><h3>Software Engineer Intern</h3><p>Automated server cleanup and reboots with Ansible and coordinated maintenance and certificate renewals.</p></div></div>
-<div class="row"><small>May – Aug 2024</small><div><h3>Java Developer Intern</h3><p>Built email notifications for two-factor authentication and account alerts in Java, and implemented API rate limits in Apigee.</p></div></div>
-<div class="row"><small>May – Aug 2023</small><div><h3>Associate Software Developer Intern</h3><p>Built a tool to answer questions about insurance documents using IBM watsonx and LangChain. Contributed to a platform supporting over 1,000 insurance sales a year.</p></div></div>
+</article>
+<article>
+<div class="project-title"><small>C++17 / Market structure</small><h3>Limit order book</h3></div>
+<div class="project-copy"><p>Step through a simulated exchange. See which orders trade first, how a partial fill changes the queue and when a limit order crosses multiple price levels.</p><div class="links"><a href="https://github.com/bruce-ca0/bruce-ca0.github.io/blob/main/book.cpp">C++ source &amp; tests ↗</a><a href="https://github.com/bruce-ca0/bruce-ca0.github.io/blob/main/replay.json">Replay data ↗</a><a href="https://github.com/bruce-ca0/bruce-ca0.github.io/blob/main/portfolio.js">Demo code ↗</a></div></div>
+<details class="demo" id="orderbook">
+<summary><span class="show">Open demo</span><span class="hide">Close demo</span><span class="sr"> for Limit order book</span></summary>
+<div class="lab book">
+<div class="lab-column">
+<div class="labhead"><small>C++ simulation · Replay</small><output id="stepNumber"></output></div>
+<strong id="action" aria-live="polite">Loading order book…</strong>
+<input type="range" min="1" max="10" value="6" id="step" aria-label="Order book step">
+<div class="labhead"><button id="earlier">← Previous</button><button id="start">Restart ↺</button><button id="later">Next →</button></div>
+<div id="explanation"></div>
+</div>
+<div class="lab-column"><small>Resting orders after this step</small>
+<table><thead><tr><th>Side</th><th>Order</th><th>Price (¢)</th><th>Shares</th></tr></thead><tbody id="depth"></tbody></table>
+<strong>Trades at this step</strong><div id="trades"></div></div></div>
+<details><summary>Inside the matching engine</summary><p>The C++ program stores price levels in ordered maps and queues orders by arrival time within each level. A crossing order trades at the resting order’s price. The program checks the results with assertions and writes a snapshot after each action. This page replays those snapshots for one fictional stock.</p></details>
+</details></article>
+</div></section>
+<section id="experience"><h2>Experience</h2><div class="employer">Royal Bank of Canada <small>4 internships · 2023 – 2026</small></div>
+<div class="row"><small>May – Aug 2026</small><div><h3>Technical Systems Analyst Intern</h3><p>Connected SQL checks in Stonebranch to PagerDuty so unusual database records triggered alerts for the operations team. I also deployed AI agents on OpenShift to automate parts of server investigations.</p></div></div>
+<div class="row"><small>Jun – Aug 2025</small><div><h3>Software Engineer Intern</h3><p>Turned manual server cleanup and reboot steps into repeatable Ansible workflows. I also coordinated server maintenance and certificate renewals.</p></div></div>
+<div class="row"><small>May – Aug 2024</small><div><h3>Java Developer Intern</h3><p>Built Java email notifications for two-factor authentication and account alerts. I used Apigee to limit how often clients could call the API and control incoming traffic.</p></div></div>
+<div class="row"><small>May – Aug 2023</small><div><h3>Associate Software Developer Intern</h3><p>Contributed to an insurance platform supporting over 1,000 sales a year. I also used LangChain and IBM watsonx to build a tool that let users ask questions about insurance documents in plain language.</p></div></div>
 </section>
 <section id="about" aria-labelledby="about-title">
 <h2 id="about-title">About me</h2>
@@ -101,10 +131,12 @@
   </div>
 </div>
 </section>
-<section id="contact"><h2>Let’s connect<span>.</span></h2><p>I’m graduating in April 2027. If you’re hiring new grads, I’d love to hear about your team.</p>
+<section id="contact"><h2>Let’s connect<span>.</span></h2><p>I’m looking for quantitative developer and fintech software engineering roles starting after graduation in April 2027.</p>
+<div class="email"><a href="mailto:21bhc2@queensu.ca">21bhc2@queensu.ca</a><button id="copyEmail" aria-live="polite">Copy email</button></div>
 <div class="buttons"><a class="primary" href="https://www.linkedin.com/in/bruce-cao/">LinkedIn ↗</a><a href="https://github.com/bruce-ca0">GitHub ↗</a><a href="Bruce-Cao-Resume.pdf?v=4" download>Résumé ↓</a></div></section>
 </main><footer>© Bruce Cao<a href="#top">Back to top ↑</a></footer>
 <script async src="art.js?v=3"></script>
-<script async src="catalyst-demo.js?v=7"></script>
+<script async src="catalyst-demo.js?v=10"></script>
 <script async src="playlist-demo.js?v=8"></script>
+<script defer src="portfolio.js"></script>
 </body></html>
