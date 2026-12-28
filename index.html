@@ -6,7 +6,7 @@
 <title>Bruce Cao — Software, Mathematics & Markets</title>
 <meta name="description" content="Bruce Cao studies Mathematics and Engineering and Economics at Queen’s University. Explore his four RBC internships, financial research tools and machine learning projects.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='15' fill='%23ff5824'/%3E%3C/svg%3E">
-<link rel="stylesheet" href="style.css?v=7">
+<link rel="stylesheet" href="style.css?v=9">
 
 </head>
 <body id="top">
@@ -26,10 +26,13 @@
 <section id="projects"><h2>Selected projects</h2>
 <div class="cards">
 <article>
-<small>Machine learning / Financial markets</small>
-<h3>PharmaCatalyst</h3>
-<p>I built a biotech event tracker and trained an XGBoost model to estimate stock returns. Compare it with a simple zero-return baseline.</p>
+<div class="project-title"><small>Machine learning / Financial markets</small>
+<h3>PharmaCatalyst</h3></div>
+<div class="project-copy"><p>I built a biotech event tracker and trained an XGBoost model to estimate stock returns. Compare it with a simple zero-return baseline.</p><div class="links"><a href="https://github.com/bruce-ca0/PharmaCatalyst">View on GitHub ↗</a><a href="https://github.com/bruce-ca0/PharmaCatalyst/blob/a983b1d40a00af460e8271bdffd77582543e1c74/outputs/catalyst-xgboost/all_events_raw_test_predictions.csv">Source data ↗</a><a href="https://github.com/bruce-ca0/bruce-ca0.github.io/blob/main/catalyst-demo.js">Demo code ↗</a></div></div>
+<details class="demo">
+<summary><span class="show">Open demo</span><span class="hide">Close demo</span><span class="sr"> for PharmaCatalyst</span></summary>
 <div class="lab market" id="market">
+<div class="lab-column">
 <div class="labhead"><small>Historical test set</small><button type="button" class="reset">Reset ↺</button></div>
 <div class="filters">
 <label>Ticker<select id="ticker"><option value="">All tickers</option></select></label>
@@ -38,31 +41,40 @@
 </div>
 <div class="metric" aria-live="polite">Loading historical events…</div>
 <div id="errors"></div>
+</div>
+<div class="lab-column">
 <div class="labhead"><strong>Event returns</strong><select id="order" aria-label="Sort events"><option value="0">Largest error</option><option value="1">Closest estimate</option><option value="2">Newest first</option><option value="3">Largest move</option></select></div>
 <table><thead><tr><th>Event</th><th>Predicted</th><th>Actual</th><th>Error (pp)</th></tr></thead><tbody></tbody></table>
 <div class="labhead"><button id="back">← Prev</button><output id="page"></output><button id="next">Next →</button></div>
 <button class="export" disabled>Download filtered CSV ↓</button>
 </div>
+</div>
 <details><summary>How to read the results</summary><p>These are saved predictions for 652 held-out events from 2023–2025. The model used 1,434 training rows and 382 validation rows. Actual returns use the project’s first post-event close target. The date source identifies how each event was dated.</p><p>Mean absolute error averages the gap between predicted and observed returns in percentage points (pp). Lower is better. The baseline always predicts 0%. Small groups can be misleading, and historical errors don’t establish trading profitability.</p></details>
-<div class="links"><a href="https://github.com/bruce-ca0/PharmaCatalyst">View on GitHub ↗</a><a href="https://github.com/bruce-ca0/PharmaCatalyst/blob/a983b1d40a00af460e8271bdffd77582543e1c74/outputs/catalyst-xgboost/all_events_raw_test_predictions.csv">Source data ↗</a><a href="https://github.com/bruce-ca0/bruce-ca0.github.io/blob/main/catalyst-demo.js">Demo code ↗</a></div>
+</details>
 </article>
 <article>
-<small>Machine learning / Queen’s capstone</small>
-<h3>Playlist Creator</h3>
-<p>My team built a playlist recommender. I worked on the interface and Spotify integration. Pick a song and adjust which features matter most.</p>
+<div class="project-title"><small>Machine learning / Queen’s capstone</small>
+<h3>Playlist Creator</h3></div>
+<div class="project-copy"><p>My team built a playlist recommender. I worked on the interface and Spotify integration. Pick a song and adjust which features matter most.</p><div class="links"><a href="https://github.com/JoshWagman/Capstone_Playlist_Creator">View on GitHub ↗</a><a href="https://github.com/JoshWagman/Capstone_Playlist_Creator/blob/382638ac1254d23eadd6d410bce93218274a3453/data/processed/top500k_catalog.csv">Source data ↗</a><a href="https://github.com/bruce-ca0/bruce-ca0.github.io/blob/main/playlist-demo.js">Demo code ↗</a></div></div>
+<details class="demo">
+<summary><span class="show">Open demo</span><span class="hide">Close demo</span><span class="sr"> for Playlist Creator</span></summary>
 <div class="lab model" id="music">
+<div class="lab-column">
 <div class="labhead"><small>Nearest neighbours</small><button class="reset">Reset ↺</button></div>
 <label>Find a song or artist<input type="search" placeholder="Search 770 tracks" id="finder" autocomplete="off"></label>
 <label>Seed track<select id="seed"></select></label>
 <div class="labhead"><strong>Feature weights</strong><button id="shuffle">Random seed ↻</button></div>
 <div id="weights"></div>
 <label class="distinct"><input id="unique" type="checkbox" checked> Exclude seed artists and repeated artists</label>
+</div>
+<div class="lab-column">
 <div class="labhead"><strong id="matches" aria-live="polite">Loading catalog…</strong><small>Similarity</small></div>
 <div id="ranked"></div>
 <button class="export" disabled>Download playlist CSV ↓</button>
 </div>
+</div>
 <details><summary>How recommendations work</summary><p>The capstone uses an adversarial autoencoder. This browser demo uses a transparent nearest-neighbour algorithm on 770 tracks sampled from the team’s catalog. It compares the seed with every other track across five audio features.</p><p>Valence measures musical positivity. Each feature is scaled to its catalog range. The score is 100 × (1 − weighted root mean square distance). It measures similarity, not a probability. Open a result to inspect the original values or use it as your next seed.</p></details>
-<div class="links"><a href="https://github.com/JoshWagman/Capstone_Playlist_Creator">View on GitHub ↗</a><a href="https://github.com/JoshWagman/Capstone_Playlist_Creator/blob/382638ac1254d23eadd6d410bce93218274a3453/data/processed/top500k_catalog.csv">Source data ↗</a><a href="https://github.com/bruce-ca0/bruce-ca0.github.io/blob/main/playlist-demo.js">Demo code ↗</a></div>
+</details>
 </article></div></section>
 <section id="experience"><h2>Experience</h2><div class="employer">Royal Bank of Canada <small>2023 – 2026</small></div>
 <div class="row"><small>May – Aug 2026</small><div><h3>Technical Systems Analyst Intern</h3><p>Built SQL checks in Stonebranch to flag unusual records and alert the team through PagerDuty. Deployed AI agents on OpenShift to investigate server issues.</p></div></div>
