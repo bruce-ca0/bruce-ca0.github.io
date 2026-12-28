@@ -15,7 +15,7 @@ function download(name,rows){
 const root=document.querySelector('#music'), $=s=>root.querySelector(s);
 const finder=$('#finder'), seed=$('#seed'), unique=$('#unique'), status=$('#matches');
 try{
-  const response=await fetch('tracks.json');
+  const response=await fetch('tracks.json?v=8');
   if(!response.ok)throw Error();
   const tracks=await response.json();
   const names=['Danceability','Energy','Acousticness','Valence','Tempo'];
@@ -61,7 +61,7 @@ try{
       status.textContent=!start?'No matches. Try another search.':'Raise at least one weight.';
       return;
     }
-    const artists=new Set(start[2].split(', '));
+    const artists=new Set(start[2].toLowerCase().split(', '));
     const sorted=tracks.map((track,index)=>{
       const squares=w.map((v,i)=>v*((start[i+3]-track[i+3])/ranges[i])**2);
       const score=100*(1-Math.sqrt(squares.reduce((a,b)=>a+b,0)/total));
@@ -69,7 +69,7 @@ try{
     }).sort((a,b)=>b.score-a.score);
     picks=[];
     for(const item of sorted){
-      const credits=item.track[2].split(', ');
+      const credits=item.track[2].toLowerCase().split(', ');
       if(item.track[0]===start[0]||(unique.checked&&credits.some(a=>artists.has(a))))continue;
       credits.forEach(a=>artists.add(a));
       picks.push(item);

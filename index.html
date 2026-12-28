@@ -52,7 +52,7 @@
 <p>My team built a playlist recommender. I worked on the interface and Spotify integration. Pick a song and adjust which features matter most.</p>
 <div class="lab model" id="music">
 <div class="labhead"><small>Nearest neighbours</small><button class="reset">Reset ↺</button></div>
-<label>Find a song or artist<input type="search" placeholder="Search 782 tracks" id="finder" autocomplete="off"></label>
+<label>Find a song or artist<input type="search" placeholder="Search 770 tracks" id="finder" autocomplete="off"></label>
 <label>Seed track<select id="seed"></select></label>
 <div class="labhead"><strong>Feature weights</strong><button id="shuffle">Random seed ↻</button></div>
 <div id="weights"></div>
@@ -61,7 +61,7 @@
 <div id="ranked"></div>
 <button class="export" disabled>Download playlist CSV ↓</button>
 </div>
-<details><summary>How recommendations work</summary><p>The capstone uses an adversarial autoencoder. This browser demo uses a transparent nearest-neighbour algorithm on 782 tracks sampled from the team’s catalog. It compares the seed with every other track across five audio features.</p><p>Valence measures musical positivity. Each feature is scaled to its catalog range. The score is 100 × (1 − weighted root mean square distance). It measures similarity, not a probability. Open a result to inspect the original values or use it as your next seed.</p></details>
+<details><summary>How recommendations work</summary><p>The capstone uses an adversarial autoencoder. This browser demo uses a transparent nearest-neighbour algorithm on 770 tracks sampled from the team’s catalog. It compares the seed with every other track across five audio features.</p><p>Valence measures musical positivity. Each feature is scaled to its catalog range. The score is 100 × (1 − weighted root mean square distance). It measures similarity, not a probability. Open a result to inspect the original values or use it as your next seed.</p></details>
 <div class="links"><a href="https://github.com/JoshWagman/Capstone_Playlist_Creator">View on GitHub ↗</a><a href="https://github.com/JoshWagman/Capstone_Playlist_Creator/blob/382638ac1254d23eadd6d410bce93218274a3453/data/processed/top500k_catalog.csv">Source data ↗</a><a href="https://github.com/bruce-ca0/bruce-ca0.github.io/blob/main/playlist-demo.js">Demo code ↗</a></div>
 </article></div></section>
 <section id="experience"><h2>Experience</h2><div class="employer">Royal Bank of Canada <small>2023 – 2026</small></div>
@@ -94,5 +94,5 @@
 </main><footer>© Bruce Cao<a href="#top">Back to top ↑</a></footer>
 <script async src="art.js?v=3"></script>
 <script async src="catalyst-demo.js?v=7"></script>
-<script async src="playlist-demo.js?v=7"></script>
+<script async src="playlist-demo.js?v=8"></script>
 </body></html>
