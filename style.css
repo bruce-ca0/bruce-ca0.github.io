@@ -67,11 +67,6 @@ summary:after{font:22px Arial}
 #experience .row:before{content:'';position:absolute;top:46px;left:1px;width:8px;height:8px;border-radius:50%;background:#f65b27}
 #experience h3{font-weight:500;font-size:clamp(24px,2.1vw,30px)}
 .bio{display:grid;grid-template-columns:34% 1fr;gap:7%;align-items:start}
-.bio aside{padding:clamp(22px,2.4vw,36px);background:#eeede7;border-radius:16px}
-.bio small{color:#a83408;font-weight:bold}
-.bio ul{list-style:none;padding:0;margin:24px 0 0}
-.bio li{border-top:1px solid #cfcec6;padding-top:16px;margin-top:16px;font-size:18px;line-height:1.4}
-.bio li span{display:block;margin-top:5px;color:#575752;font-size:16px}
 .interests{max-width:650px}
 .interests p{font-size:18px;margin:0 0 18px}
 .interests .lead{font-size:clamp(24px,2.2vw,32px);line-height:1.22;letter-spacing:-.035em;color:#191916}
@@ -200,3 +195,20 @@ header{position:sticky;top:0;z-index:10;background:#faf9f5;padding:18px 0;box-sh
   .hero .buttons{gap:8px}
   .hero .buttons a{font-size:13px;gap:7px;padding:0 12px}
 }
+.school{display:flex;align-items:baseline;justify-content:space-between;flex-wrap:wrap;gap:8px;padding-bottom:20px}
+.school h3,.bio h2{margin:0}
+.school small{color:#595953}
+.degrees{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.degrees>div{padding:clamp(22px,2.4vw,34px);background:#eeede7;border-radius:16px}
+.degrees small{color:#a83408;font-weight:bold}
+.degrees h3{margin:12px 0 6px}
+.degrees p:first-of-type{margin-top:0;color:#34342f}
+.degrees p:last-child{border-top:1px solid #cfcec6;padding-top:16px;margin:16px 0 0}
+@media(max-width:820px){.degrees{grid-template-columns:1fr}.school{flex-direction:column}}
+@media(max-width:620px){
+ header{display:grid;grid-template-columns:100%;gap:10px;padding:10px 0}
+ nav{justify-content:space-between;gap:4px;font-size:clamp(11px,3.2vw,14px)}
+ .logo{font-size:21px}
+ html{scroll-padding-top:92px}
+}
+@media(max-width:350px){nav{flex-wrap:wrap}}
