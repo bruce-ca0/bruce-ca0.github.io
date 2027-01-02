@@ -226,7 +226,10 @@ header{position:sticky;top:0;z-index:10;background:#faf9f5;padding:18px 0;box-sh
 .courses a{font:bold 14px monospace;color:#a83408;text-decoration:underline;text-underline-offset:3px}
 .ratings{background:#eeede7;border-radius:16px;padding:10px clamp(14px,3vw,24px) 18px;margin-top:16px}
 .rating-head{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;font-size:15px}
-#refresh{margin:0;padding:0;min-height:42px;font-weight:bold}
+#refresh{margin:0;padding:0 10px;min-width:100px;min-height:42px;justify-content:center;font-weight:bold;border:1px solid #c8c7bf;border-radius:24px;color:#34342f}
+#refresh:enabled:hover{background:#faf9f5;border-color:#ad3509;color:#ad3509}
+#refresh:disabled{cursor:wait;color:#565650}
+.rating-head{gap:8px}
 #refresh[hidden]{display:none}
 #scores:not([hidden]){display:grid;grid-template-columns:repeat(2,1fr);margin:8px 0 14px}
 #scores div+div{border-left:1px solid #cfcec6;padding-left:clamp(10px,3vw,26px)}
