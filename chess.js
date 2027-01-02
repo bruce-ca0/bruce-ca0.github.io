@@ -2,12 +2,12 @@
   const refresh = document.getElementById('refresh');
   const scores = document.getElementById('scores');
   const status = document.getElementById('rating-status');
-  const formats = ['Bullet', 'Blitz', 'Rapid'];
+  const formats = ['Bullet', 'Blitz'];
   const key = 'freezypopsicle.ratings.v1';
   let checked = '';
 
   function show({ ratings, time }) {
-    if (!Array.isArray(ratings) || !ratings.some(Number.isInteger)) throw Error('No ratings');
+    if (!Array.isArray(ratings) || !formats.some((_, i) => Number.isInteger(ratings[i]))) throw Error('No ratings');
     scores.replaceChildren(...formats.map((name, i) => {
       const group = document.createElement('div');
       const label = document.createElement('dt');

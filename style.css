@@ -228,7 +228,7 @@ header{position:sticky;top:0;z-index:10;background:#faf9f5;padding:18px 0;box-sh
 .rating-head{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;font-size:15px}
 #refresh{margin:0;padding:0;min-height:42px;font-weight:bold}
 #refresh[hidden]{display:none}
-#scores:not([hidden]){display:grid;grid-template-columns:repeat(3,1fr);margin:8px 0 14px}
+#scores:not([hidden]){display:grid;grid-template-columns:repeat(2,1fr);margin:8px 0 14px}
 #scores div+div{border-left:1px solid #cfcec6;padding-left:clamp(10px,3vw,26px)}
 #scores dt,#rating-status{font-size:13px;line-height:1.5;color:#565650}
 #scores dd{font-weight:bold;font-size:clamp(24px,3vw,34px);margin:4px 0;letter-spacing:-.04em}
